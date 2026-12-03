@@ -279,8 +279,8 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "EpiModel",
       "RemoteRepo": "EpiModelHPC",
-      "RemoteRef": "move-to-epimodel",
-      "RemoteSha": "1bf714c1c0f7ab6abb48c9c7543eb28d2286651d"
+      "RemoteRef": "main",
+      "RemoteSha": "a06bf1ffe49a5a626192c7f9a06906462823afe7"
     },
     "MASS": {
       "Package": "MASS",
