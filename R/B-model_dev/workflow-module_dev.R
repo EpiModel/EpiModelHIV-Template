@@ -58,7 +58,6 @@ wf <- add_workflow_step(
     setup_lines = hpc_node_setup
   ),
   sbatch_opts = list(
-    "mail-type" = "FAIL,TIME_LIMIT",
     "cpus-per-task" = max_cores,
     "time" = netsim_time,
     "mem-per-cpu" = netsim_mem_per_cpu
@@ -77,9 +76,11 @@ wf <- add_workflow_step(
     setup_lines = hpc_node_setup
   ),
   sbatch_opts = list(
-    "mail-type" = "END",
     "cpus-per-task" = max_cores,
     "time" = "02:00:00",
     "mem-per-cpu" = "5G"
   )
 )
+
+# Email when the workflow finishes or stops. Must come after the last step.
+notify_em_workflow(wf)

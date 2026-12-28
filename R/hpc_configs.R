@@ -112,3 +112,23 @@ make_em_workflow <- function(wf_name, override = FALSE, update_renv = TRUE) {
 
   wf
 }
+
+# Set a finished workflow up to email what finished, or what stopped and why
+# (see `?EpiModelHPC::swf_notify`). Call it after the last step, then start the
+# workflow on the HPC, from the project root, with
+#   ./workflows/<wf_name>/notify/notify.sh start
+# With `start_workflow.sh` it runs the same, but only SLURM's own FAIL emails
+# are sent.
+#
+# By default all the workflows of the project are reported together, one email
+# per workflow. For a family of workflows, such as the parts of a scenario grid,
+# give them a `campaign` name of their own, and a `group` to get one email per
+# group.
+notify_em_workflow <- function(wf, campaign = basename(getwd()), ...) {
+  EpiModelHPC::swf_notify(
+    wf,
+    campaign = gsub("[^A-Za-z0-9._-]", "-", campaign),
+    mail_to = Sys.getenv("HPC_MAIL_USER"),
+    ...
+  )
+}

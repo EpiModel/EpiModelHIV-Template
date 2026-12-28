@@ -50,7 +50,9 @@ wf <- add_workflow_step(
   sbatch_opts = list(
     "cpus-per-task" = 1,
     "time" = "01:00:00",
-    "mem" = "32G",
-    "mail-type" = "FAIL,END"
+    "mem" = "32G"
   )
 )
+
+# Email when the workflow finishes or stops. Must come after the last step.
+notify_em_workflow(wf)

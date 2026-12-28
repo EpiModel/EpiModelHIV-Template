@@ -38,7 +38,6 @@ wf <- add_workflow_step(
     setup_lines = hpc_node_setup
   ),
   sbatch_opts = list(
-    "mail-type" = "FAIL",
     "cpus-per-task" = est_cores,
     "time" = "24:00:00",
     "mem" = "0"
@@ -47,7 +46,7 @@ wf <- add_workflow_step(
 
 # The network check: every target statistic of the fits against what the
 # diagnostics simulated. The job fails if anything is outside tolerance, so
-# the END mail means the fits passed and a FAIL mail means they did not.
+# the workflow finishes only if the fits passed.
 wf <- add_workflow_step(
   wf_summary = wf,
   step_tmpl = step_tmpl_do_call_script(
@@ -56,9 +55,11 @@ wf <- add_workflow_step(
     setup_lines = hpc_node_setup
   ),
   sbatch_opts = list(
-    "mail-type" = "END,FAIL",
     "cpus-per-task" = 1,
     "time" = "00:30:00",
     "mem" = "16G"
   )
 )
+
+# Email when the workflow finishes or stops. Must come after the last step.
+notify_em_workflow(wf)

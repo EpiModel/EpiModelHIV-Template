@@ -80,7 +80,11 @@ HPC jobs with more replications for stable estimates. The HPC workflow runs all
 four steps (simulate → merge → tables → plots) in sequence.
 
 See the [wiki](https://github.com/EpiModel/EpiModeling/wiki#slurmworkflow)
-for how to submit and monitor workflows.
+for how to copy a workflow to the HPC. Start it there with
+`./workflows/interventions/notify/notify.sh start` to get an email when it
+finishes, or as soon as it stops early. For a grid split into several workflows,
+give them one `campaign` in `notify_em_workflow()` (`R/hpc_configs.R`) to have
+them reported together.
 
 ## What to edit
 
