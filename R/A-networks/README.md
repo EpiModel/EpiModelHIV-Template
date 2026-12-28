@@ -114,9 +114,11 @@ Once you are satisfied with the local diagnostics:
 1. Push your code to GitHub.
 2. Run **`workflow-networks.R`** locally — this generates SLURM job files in
    `workflows/networks/`.
-3. Submit the workflow on the HPC (see [wiki](https://github.com/EpiModel/EpiModeling/wiki#slurmworkflow)).
-4. The last step is the network check, so the job's END mail means the fits
-   passed and a FAIL mail means they did not. Once complete, download
+3. Copy the workflow to the HPC (see [wiki](https://github.com/EpiModel/EpiModeling/wiki#slurmworkflow))
+   and start it there with `./workflows/networks/notify/notify.sh start`.
+4. The last step is the network check, so an email that the workflow finished
+   means the fits passed, and one that it stopped at the last step means they
+   did not. Once complete, download
    `data/run/estimates/` and `data/run/diagnostics/` from the HPC: the netsim
    scripts read `network_check-hpc.rds` from there and stop without it.
 5. Re-run `4-assess.R` with `hpc_context <- TRUE` to inspect the full-scale

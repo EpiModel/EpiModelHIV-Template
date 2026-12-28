@@ -85,7 +85,6 @@ wf <- add_workflow_step(
     setup_lines = hpc_node_setup
   ),
   sbatch_opts = list(
-    "mail-type" = "FAIL,TIME_LIMIT",
     "cpus-per-task" = max_cores,
     "time" = netsim_time,
     "mem-per-cpu" = netsim_mem_per_cpu
@@ -118,7 +117,6 @@ wf <- add_workflow_step(
     setup_lines = hpc_node_setup
   ),
   sbatch_opts = list(
-    "mail-type" = "END",
     "cpus-per-task" = max_cores,
     "time" = "02:00:00",
     "mem-per-cpu" = "5G"
@@ -128,3 +126,6 @@ wf <- add_workflow_step(
 # Final step: deregister from the deploy-doctor watch list and stop the shared
 # doctor once this is the last campaign still running (EpiModelHPC).
 wf <- add_doctor_teardown_step(wf, "restart_calib")
+
+# Email when the workflow finishes or stops. Must come after the last step.
+notify_em_workflow(wf)

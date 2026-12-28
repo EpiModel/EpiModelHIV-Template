@@ -88,7 +88,7 @@ control <- control_msm(
 wf_probe <- paste0("probe", calib_pass_suffix(calib_pass))
 wf <- make_em_workflow(wf_probe, override = TRUE)
 
-pool_step <- function(wf, sims_dir, scenario_name, pool_dir, mail = "FAIL") {
+pool_step <- function(wf, sims_dir, scenario_name, pool_dir) {
   add_workflow_step(
     wf_summary = wf,
     step_tmpl = step_tmpl_do_call_script(
@@ -110,8 +110,7 @@ pool_step <- function(wf, sims_dir, scenario_name, pool_dir, mail = "FAIL") {
     sbatch_opts = list(
       "cpus-per-task" = 1,
       "time" = "01:00:00",
-      "mem" = "32G",
-      "mail-type" = mail
+      "mem" = "32G"
     )
   )
 }
@@ -132,7 +131,6 @@ wf <- add_workflow_step(
     setup_lines = hpc_node_setup
   ),
   sbatch_opts = list(
-    "mail-type" = "FAIL,TIME_LIMIT",
     "cpus-per-task" = max_cores,
     "time" = netsim_time,
     "mem-per-cpu" = netsim_mem_per_cpu
@@ -168,11 +166,13 @@ wf <- add_workflow_step(
   sbatch_opts = list(
     "cpus-per-task" = max_cores,
     "time" = "02:00:00",
-    "mem-per-cpu" = "5G",
-    "mail-type" = "FAIL"
+    "mem-per-cpu" = "5G"
   )
 )
 
-# The END email means the probe's `calib_tolerance.csv`, `calib_sti_checks.csv`
+# Once this is done, the probe's `calib_tolerance.csv`, `calib_sti_checks.csv`
 # and `calib_drift.csv` are in `probe_dir` and the pass's pool is made.
-wf <- pool_step(wf, probe_dir, "probe", path_to_restart_pool, mail = "END,FAIL")
+wf <- pool_step(wf, probe_dir, "probe", path_to_restart_pool)
+
+# Email when the workflow finishes or stops. Must come after the last step.
+notify_em_workflow(wf)

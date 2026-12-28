@@ -38,7 +38,7 @@ your package branch as `EpiModelHIV-p@<applied_project>`.
 Three variables must be defined in the project-level `.Renviron` file:
 
 - **`EPIMODELHIV_DIR`**: the path to your local clone of `EpiModelHIV-p@<applied_project>`. Used by `.Rprofile` to locate the sibling package.
-- **`HPC_MAIL_USER`**: the email address SLURM should notify for HPC job status. Used by `R/hpc_configs.R`.
+- **`HPC_MAIL_USER`**: the address for the emails on HPC workflows. Used by `R/hpc_configs.R`.
 - **`GITHUB_PAT`**: your GitHub personal access token, needed to install the private packages (EpiModelHIV-p, ARTnetData). R reads only one `.Renviron`, so once the project has its own, the token in your user-wide `~/.Renviron` is ignored and private installs fail with "error code 56".
 
 Open the project `.Renviron` with:
